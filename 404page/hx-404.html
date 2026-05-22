@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | Holiday Extras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Tokens ────────────────────────────────────────────────────── */
+    :root {
+      --hx-purple:   #542e91;
+      --hx-purple-d: #47277b;
+      --hx-purple-l: #eeeaf4;
+      --hx-yellow:   #fdd506;
+      --hx-yellow-d: #d7b505;
+      --black:       #232323;
+      --white:       #ffffff;
+      --grey-1:      #c2c2c5;
+      --grey-3:      #ededee;
+      --surface:     #fafafa;
+      --text:        #232323;
+      --text-muted:  #737373;
+      --link-blue:   #1a73c5;
+      --r-sm: 8px; --r-md: 12px; --r-xl: 999px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Nunito', Arial, Helvetica, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       HEADER — two rows, matching holidayextras.com
+    ══════════════════════════════════════════════════════════════════ */
+    .site-header { background: var(--hx-purple); position: relative; z-index: 100; }
+
+    /* ── Row 1: nav + search + flag ── */
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 32px;
+      height: 44px;
+      gap: 4px;
+    }
+
+    .hdr-nav {
+      display: flex;
+      align-items: stretch;
+      list-style: none;
+      gap: 0;
+    }
+    .hdr-nav > li { position: relative; display: flex; align-items: stretch; }
+    .hdr-nav > li > a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .hdr-nav > li > a:hover,
+    .hdr-nav > li:hover > a { background: rgba(255,255,255,0.1); border-bottom-color: var(--hx-yellow); }
+
+    .hdr-chevron {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-right: 2px solid rgba(255,255,255,0.7);
+      border-bottom: 2px solid rgba(255,255,255,0.7);
+      transform: rotate(45deg) translateY(-2px);
+    }
+
+    /* Mega-menu drop */
+    .hdr-drop {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      border-top: 3px solid var(--hx-yellow);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      z-index: 300;
+      padding: 20px 0;
+      min-width: 560px;
+    }
+    .hdr-nav > li:hover .hdr-drop { display: flex; }
+
+    .hdr-drop-col {
+      padding: 0 24px;
+      border-right: 1px solid var(--grey-3);
+      min-width: 150px;
+    }
+    .hdr-drop-col:last-child { border-right: none; }
+    .hdr-drop-col strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--hx-purple);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--hx-purple-l);
+    }
+    .hdr-drop-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 0;
+      font-weight: 600;
+    }
+    .hdr-drop-col a:hover { color: var(--hx-purple); }
+
+    /* Search */
+    .hdr-search {
+      display: flex;
+      align-items: center;
+      margin-left: 8px;
+    }
+    .hdr-search input {
+      background: var(--white);
+      border: none;
+      border-radius: var(--r-xl) 0 0 var(--r-xl);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 12px;
+      outline: none;
+      width: 140px;
+    }
+    .hdr-search input::placeholder { color: var(--text-muted); }
+    .hdr-search button {
+      background: var(--white);
+      border: none;
+      border-radius: 0 var(--r-xl) var(--r-xl) 0;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      border-left: 1px solid var(--grey-3);
+    }
+    .hdr-search button:hover { background: var(--grey-3); }
+
+    /* Flag */
+    .hdr-flag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .hdr-flag img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; }
+
+    /* ── Row 2: logo + strapline + utility ── */
+    .hdr-bot {
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      height: 56px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hx-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .hx-logo img { height: 38px; width: auto; display: block; }
+
+    .hx-strapline {
+      margin-left: 18px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    /* Spacer pushes utility to right */
+    .hdr-spacer { flex: 1; }
+
+    .hdr-util {
+      display: flex;
+      align-items: stretch;
+      list-style: none;
+      gap: 0;
+    }
+    .hdr-util > li > a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 18px;
+      height: 56px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .hdr-util > li > a:hover { background: rgba(255,255,255,0.1); }
+
+    /* ══════════════════════════════════════════════════════════════════
+       MAIN — 2-column desktop, stacked mobile
+    ══════════════════════════════════════════════════════════════════ */
+    .page-main { display: flex; }
+
+    /* ── Left: 404 panel ── */
+    .error-panel {
+      flex: 0 0 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 56px;
+      background: var(--white);
+      border-right: 1px solid var(--grey-3);
+      min-height: 480px;
+    }
+    .error-number {
+      font-size: 156px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--hx-purple);
+      letter-spacing: -8px;
+      text-shadow: 5px 5px 0 var(--hx-purple-l), 10px 10px 0 rgba(84,46,145,0.08);
+    }
+    .error-panel h1 { font-size: 26px; font-weight: 800; margin-top: 18px; line-height: 1.3; }
+    .error-panel .strapline { font-size: 15px; color: var(--text-muted); margin-top: 6px; font-style: italic; }
+    .cta-group { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--hx-yellow); color: var(--black);
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 12px 24px; border-radius: var(--r-xl);
+      text-decoration: none; transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--hx-yellow-d); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--hx-purple);
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 12px 24px; border-radius: var(--r-xl);
+      text-decoration: none; border: 2px solid var(--hx-purple);
+      transition: background 0.15s;
+    }
+    .btn-outline:hover { background: var(--hx-purple-l); }
+
+    /* ── Right: game scene ── */
+    .scene-panel {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      min-height: 480px;
+      background: linear-gradient(180deg,
+        #160840 0%, #2a1272 14%, #1a3f8a 28%,
+        #0e7a96 33%, #0a5878 40%, #084363 58%, #062e4a 100%
+      );
+      outline: 3px solid transparent;
+      outline-offset: -3px;
+      transition: outline-color 0.25s;
+    }
+    .scene-panel.engaged { outline-color: var(--hx-yellow); }
+
+    .sun {
+      position: absolute; right: 80px; top: 40px;
+      width: 60px; height: 60px;
+      background: var(--hx-yellow); border-radius: 50%;
+      box-shadow: 0 0 0 12px rgba(253,213,6,0.18), 0 0 0 24px rgba(253,213,6,0.08);
+      animation: sunPulse 4s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes sunPulse {
+      0%,100% { box-shadow: 0 0 0 12px rgba(253,213,6,0.18), 0 0 0 24px rgba(253,213,6,0.08); }
+      50%     { box-shadow: 0 0 0 18px rgba(253,213,6,0.22), 0 0 0 36px rgba(253,213,6,0.06); }
+    }
+
+    .cloud { position:absolute; background:rgba(255,255,255,0.13); border-radius:50px; pointer-events:none; }
+    .cloud::before,.cloud::after { content:''; position:absolute; background:inherit; border-radius:50%; }
+    .cloud-1 { width:110px; height:26px; top:18%; left:10%; animation:cloudDrift 32s linear infinite; }
+    .cloud-1::before { width:55px; height:44px; top:-17px; left:14px; }
+    .cloud-1::after  { width:36px; height:30px; top:-11px; left:54px; }
+    .cloud-2 { width:80px; height:20px; top:10%; left:36%; animation:cloudDrift 44s linear infinite reverse; animation-delay:-10s; }
+    .cloud-2::before { width:40px; height:32px; top:-13px; left:11px; }
+    .cloud-3 { width:60px; height:17px; top:24%; left:62%; animation:cloudDrift 26s linear infinite; animation-delay:-6s; }
+    .cloud-3::before { width:30px; height:25px; top:-11px; left:9px; }
+    @keyframes cloudDrift { from{transform:translateX(0)} to{transform:translateX(-130px)} }
+
+    .horizon-glow {
+      position:absolute; top:calc(32% - 2px); left:0; right:0; height:5px;
+      background:linear-gradient(90deg,transparent,rgba(253,213,6,0.2) 20%,rgba(255,255,255,0.4) 50%,rgba(253,213,6,0.2) 80%,transparent);
+      pointer-events:none;
+    }
+
+    .wave-container { position:absolute; top:31%; left:0; right:0; height:52px; overflow:hidden; pointer-events:none; }
+    .wave-track { position:absolute; top:0; left:0; width:200%; height:100%; display:flex; }
+    .wave-track svg { flex:0 0 50%; display:block; height:100%; }
+    .wave-1 { animation:waveScroll  7s linear infinite reverse; opacity:0.55; }
+    .wave-2 { top:5px; animation:waveScroll 11s linear infinite; opacity:0.3; }
+    .wave-3 { top:10px; animation:waveScroll 9s linear infinite reverse; animation-delay:-3s; opacity:0.18; }
+    @keyframes waveScroll { from{transform:translateX(0%)} to{transform:translateX(-50%)} }
+
+    .seabed { position:absolute; bottom:0; left:0; right:0; height:8%; background:linear-gradient(180deg,transparent,rgba(200,165,90,0.1) 40%,rgba(170,135,65,0.16) 100%); pointer-events:none; }
+
+    .airplane-wrapper {
+      position:absolute; top:16%; left:-130px;
+      width:100px; height:100px;
+      animation:airplaneX 18s linear infinite;
+      filter:drop-shadow(0 4px 10px rgba(0,0,0,0.25)); pointer-events:none;
+    }
+    @keyframes airplaneX { 0%{left:-130px} 100%{left:calc(100% + 130px)} }
+    .airplane-wrapper img { width:100%; height:100%; object-fit:contain; }
+
+    /* Turtle */
+    .turtle-wrapper {
+      position:absolute; left:42%; top:0;
+      width:120px; height:120px;
+      transform:translateX(-50%);
+      pointer-events:none; z-index:4;
+      transition: filter 0.2s;
+    }
+    .scene-panel.engaged .turtle-wrapper {
+      filter: drop-shadow(0 0 6px rgba(253,213,6,0.55)) drop-shadow(0 0 14px rgba(253,213,6,0.2));
+    }
+    .turtle-bob { width:100%; height:100%; animation:turtleSwim 2.6s ease-in-out infinite; }
+    .scene-panel.engaged .turtle-bob { animation-duration:1.6s; }
+    @keyframes turtleSwim {
+      0%,100% { transform:translateY(0) rotate(2deg); }
+      30%     { transform:translateY(-13px) rotate(-3deg); }
+      65%     { transform:translateY(6px) rotate(1.5deg); }
+    }
+    .turtle-bob img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.4)); }
+
+    /* Game UI */
+    .game-ui {
+      position:absolute; bottom:14px; left:0; right:0;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 18px; pointer-events:none; z-index:5;
+    }
+    .game-hint { font-size:12px; font-weight:600; color:rgba(255,255,255,0.55); letter-spacing:0.5px; }
+    .game-score-wrap {
+      display:flex; align-items:center; gap:8px;
+      background:rgba(0,0,0,0.3); border-radius:var(--r-xl);
+      padding:4px 14px 4px 10px;
+    }
+    .game-score-icon { font-size:14px; }
+    .game-score-label { font-size:12px; font-weight:700; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:0.5px; }
+    .game-score-value { font-size:18px; font-weight:900; color:var(--hx-yellow); min-width:24px; text-align:center; }
+
+    /* ══════════════════════════════════════════════════════════════════
+       PRODUCTS
+    ══════════════════════════════════════════════════════════════════ */
+    .products-section { padding: 56px 48px 64px; background: var(--surface); }
+    .section-header { text-align:center; margin-bottom:32px; }
+    .section-header h2 { font-size:30px; font-weight:800; color:var(--hx-purple); }
+    .section-header p  { margin-top:8px; color:var(--text-muted); font-size:16px; }
+
+    .cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:1374px; margin:0 auto; }
+
+    .product-card {
+      background:var(--white); border:1px solid var(--grey-3);
+      border-radius:var(--r-md); overflow:hidden;
+      text-decoration:none; color:inherit;
+      display:flex; flex-direction:column;
+      transition:transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .product-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(84,46,145,0.15); border-color:var(--hx-purple); }
+
+    .card-icon-area { height:180px; position:relative; overflow:hidden; background:var(--grey-3); }
+    .card-icon-area img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform 0.3s; }
+    .product-card:hover .card-icon-area img { transform:scale(1.05); }
+    .card-icon-area::after { content:''; position:absolute; bottom:0; left:0; right:0; height:40px; background:linear-gradient(to bottom,transparent,rgba(255,255,255,0.5)); pointer-events:none; }
+
+    .card-body { padding:20px 24px 24px; flex:1; display:flex; flex-direction:column; }
+    .card-body h3 { font-size:18px; font-weight:800; }
+    .card-body p  { font-size:14px; color:var(--text-muted); margin-top:6px; line-height:1.55; flex:1; }
+    .card-cta { display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:14px; font-weight:700; color:var(--hx-purple); }
+    .card-cta svg { transition:transform 0.15s; width:16px; height:16px; flex-shrink:0; }
+    .product-card:hover .card-cta svg { transform:translateX(4px); }
+
+    /* ══════════════════════════════════════════════════════════════════
+       FOOTER — white bg, dark headings, blue links
+    ══════════════════════════════════════════════════════════════════ */
+    .site-footer { background: var(--white); border-top: 1px solid var(--grey-3); padding: 40px 48px 0; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0 40px;
+      max-width: 1374px;
+      margin: 0 auto;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--grey-3);
+    }
+    .footer-col h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      font-size: 14px;
+      color: var(--link-blue);
+      text-decoration: none;
+      font-weight: 600;
+      transition: text-decoration 0.1s;
+    }
+    .footer-col a:hover { text-decoration: underline; }
+
+    .footer-bottom {
+      max-width: 1374px; margin: 0 auto;
+      padding: 16px 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-legal { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .footer-social { display: flex; gap: 16px; }
+    .footer-social a { color: var(--link-blue); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .footer-social a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════════════════════════════
+       MOBILE — stacked layout, game is ocean-only (no sky)
+    ══════════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      body { min-width: 0; }
+
+      /* Header: hide top row nav, keep bottom row */
+      .hdr-top { display: none; }
+      .hdr-bot { padding: 0 16px; height: 52px; }
+      .hx-logo img { height: 28px; }
+      .hx-strapline { font-size: 13px; margin-left: 10px; }
+      .hdr-util > li > a { padding: 0 10px; font-size: 10px; }
+      .hdr-util > li > a svg { width: 18px; height: 18px; }
+
+      /* Main: stack vertically */
+      .page-main { flex-direction: column; }
+
+      .error-panel {
+        flex: none; min-height: 0; padding: 32px 24px;
+        border-right: none; border-bottom: 1px solid var(--grey-3);
+      }
+      .error-number { font-size: 96px; letter-spacing: -5px; }
+      .error-panel h1 { font-size: 20px; }
+
+      /* Scene: ocean only — remove sky gradient, fill purely with ocean colour */
+      .scene-panel {
+        flex: none;
+        height: 380px;
+        cursor: auto;
+        background: linear-gradient(180deg,
+          #0e7a96 0%, #0a5878 20%, #084363 60%, #062e4a 100%
+        );
+      }
+      /* Hide sky elements and horizontal wave ripple */
+      .sun, .cloud-1, .cloud-2, .cloud-3, .horizon-glow, .airplane-wrapper,
+      .wave-container { display: none; }
+
+      /* Turtle moves horizontally — JS controls left, top is fixed */
+      .turtle-wrapper { left: 0; transform: none; }
+      /* Rotate turtle to face upward (SVG naturally faces left, -90° = up) */
+      .turtle-bob img { transform: rotate(90deg); }
+
+      /* Cards: 1 column */
+      .cards-grid { grid-template-columns: 1fr; }
+      .products-section { padding: 32px 16px 48px; }
+
+      /* Footer: 2 columns */
+      .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .site-footer { padding: 32px 16px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="site-header">
+
+    <!-- Row 1: nav + search + flag -->
+    <div class="hdr-top">
+      <ul class="hdr-nav">
+        <li>
+          <a href="https://www.holidayextras.com/airport-parking.html">Airport Extras <span class="hdr-chevron"></span></a>
+          <div class="hdr-drop">
+            <div class="hdr-drop-col">
+              <strong>Airport Parking</strong>
+              <a href="https://www.holidayextras.com/airport-parking.html">All Airport Parking</a>
+              <a href="https://www.holidayextras.com/gatwick-airport-parking.html">Gatwick</a>
+              <a href="https://www.holidayextras.com/heathrow-airport-parking.html">Heathrow</a>
+              <a href="https://www.holidayextras.com/manchester-airport-parking.html">Manchester</a>
+              <a href="https://www.holidayextras.com/stansted-airport-parking.html">Stansted</a>
+              <a href="https://www.holidayextras.com/luton-airport-parking.html">Luton</a>
+              <a href="https://www.holidayextras.com/birmingham-airport-parking.html">Birmingham</a>
+              <a href="https://www.holidayextras.com/edinburgh-airport-parking.html">Edinburgh</a>
+            </div>
+            <div class="hdr-drop-col">
+              <strong>Airport Hotels</strong>
+              <a href="https://www.holidayextras.com/airport-hotels.html">All Airport Hotels</a>
+              <a href="https://www.holidayextras.com/gatwick-airport-hotels.html">Gatwick</a>
+              <a href="https://www.holidayextras.com/heathrow-airport-hotels.html">Heathrow</a>
+              <a href="https://www.holidayextras.com/manchester-airport-hotels.html">Manchester</a>
+              <a href="https://www.holidayextras.com/stansted-airport-hotels.html">Stansted</a>
+              <a href="https://www.holidayextras.com/luton-airport-hotels.html">Luton</a>
+              <a href="https://www.holidayextras.com/birmingham-airport-hotels.html">Birmingham</a>
+            </div>
+            <div class="hdr-drop-col">
+              <strong>Airport Lounges</strong>
+              <a href="https://www.holidayextras.com/airport-lounges.html">All Airport Lounges</a>
+              <a href="https://www.holidayextras.com/gatwick-airport-lounges.html">Gatwick</a>
+              <a href="https://www.holidayextras.com/heathrow-airport-lounges.html">Heathrow</a>
+              <a href="https://www.holidayextras.com/manchester-airport-lounges.html">Manchester</a>
+              <a href="https://www.holidayextras.com/stansted-airport-lounges.html">Stansted</a>
+            </div>
+            <div class="hdr-drop-col">
+              <strong>Airport Transfers</strong>
+              <a href="https://www.holidayextras.com/airport-transfers.html">All Transfers</a>
+              <a href="https://www.holidayextras.com/airport-transfers/spain.html">Spain</a>
+              <a href="https://www.holidayextras.com/airport-transfers/portugal.html">Portugal</a>
+              <a href="https://www.holidayextras.com/airport-transfers/greece.html">Greece</a>
+              <a href="https://www.holidayextras.com/airport-transfers/france.html">France</a>
+              <a href="https://www.holidayextras.com/airport-transfers/usa.html">USA</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="https://www.holidayextras.com/travel-insurance.html">Travel Insurance <span class="hdr-chevron"></span></a>
+          <div class="hdr-drop">
+            <div class="hdr-drop-col">
+              <strong>Travel Insurance</strong>
+              <a href="https://www.holidayextras.com/travel-insurance.html">All Travel Insurance</a>
+              <a href="https://www.holidayextras.com/travel-insurance/single-trip.html">Single Trip</a>
+              <a href="https://www.holidayextras.com/travel-insurance/annual-multi-trip.html">Annual Multi-Trip</a>
+              <a href="https://www.holidayextras.com/travel-insurance/backpacker.html">Backpacker</a>
+              <a href="https://www.holidayextras.com/travel-insurance/winter-sports.html">Winter Sports</a>
+            </div>
+            <div class="hdr-drop-col">
+              <strong>Medical Conditions</strong>
+              <a href="https://www.holidayextras.com/travel-insurance/medical-conditions.html">All Medical Conditions</a>
+              <a href="https://www.holidayextras.com/travel-insurance/medical-conditions/heart-conditions.html">Heart Conditions</a>
+              <a href="https://www.holidayextras.com/travel-insurance/medical-conditions/diabetes.html">Diabetes</a>
+              <a href="https://www.holidayextras.com/travel-insurance/medical-conditions/cancer.html">Cancer</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="https://www.holidayextras.com/uk-short-breaks.html">UK Short Breaks <span class="hdr-chevron"></span></a>
+          <div class="hdr-drop">
+            <div class="hdr-drop-col">
+              <strong>UK Breaks</strong>
+              <a href="https://www.holidayextras.com/uk-short-breaks.html">All UK Breaks</a>
+              <a href="https://www.holidayextras.com/warner-bros-studio-tour.html">Warner Bros. Studio Tour</a>
+              <a href="https://www.holidayextras.com/paultons-park.html">Paultons Park</a>
+              <a href="https://www.holidayextras.com/uk-short-breaks/theatre-breaks.html">Theatre Breaks</a>
+              <a href="https://www.holidayextras.com/uk-short-breaks/spa-breaks.html">Spa Breaks</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="https://www.holidayextras.com/car-hire.html">Other Extras <span class="hdr-chevron"></span></a>
+          <div class="hdr-drop">
+            <div class="hdr-drop-col">
+              <strong>More Products</strong>
+              <a href="https://www.holidayextras.com/car-hire.html">Car Hire</a>
+              <a href="https://www.holidayextras.com/fast-track.html">Fast Track Security</a>
+              <a href="https://www.holidayextras.com/travel-money-card.html">Travel Money</a>
+              <a href="https://www.holidayextras.com/airports-by-rail.html">Airports by Rail</a>
+              <a href="https://www.holidayextras.com/airport-taxi.html">Airport Taxi</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <form class="hdr-search" action="https://www.holidayextras.com/search.html" method="get" role="search">
+        <input type="text" name="search" placeholder="Search" aria-label="Search" />
+        <button type="submit" aria-label="Search">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+
+      <a href="https://www.holidayextras.com" class="hdr-flag">
+        <img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/ppc-images/country-flags/flag-GB.svg" alt="UK" />
+        <span class="hdr-chevron"></span>
+      </a>
+    </div>
+
+    <!-- Row 2: logo + strapline + utility -->
+    <div class="hdr-bot">
+      <a href="https://www.holidayextras.com" class="hx-logo">
+        <img src="https://d17s4kc6349e5h.cloudfront.net/holidayextras/assets/images/logos/HolidayExtras-logo-horizontal-transparent.svg" alt="Holiday Extras" />
+      </a>
+      <span class="hx-strapline">Less hassle. More holiday.</span>
+      <div class="hdr-spacer"></div>
+      <ul class="hdr-util">
+        <li>
+          <a href="https://app.holidayextras.com/seo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="white" stroke="none"/></svg>
+            Get the App
+          </a>
+        </li>
+        <li>
+          <a href="https://www.holidayextras.com/help-and-support.html">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Support
+          </a>
+        </li>
+        <li>
+          <a href="https://www.holidayextras.com/static/?#/users/new_sign_in">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Log in
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </header>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="page-main">
+
+    <section class="error-panel">
+      <span class="error-number">404</span>
+      <h1>This page has gone on holiday.</h1>
+      <p class="strapline">Less hassle. More holiday.</p>
+      <div class="cta-group">
+        <a href="https://www.holidayextras.com" class="btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Back to Holiday Extras
+        </a>
+        <a href="https://www.holidayextras.com/search" class="btn-outline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Search the site
+        </a>
+      </div>
+    </section>
+
+    <section class="scene-panel" id="gameScene" aria-label="Help Truffle pack for his holiday">
+      <div class="sun"></div>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="horizon-glow"></div>
+
+      <div class="wave-container">
+        <div class="wave-track wave-1">
+          <svg viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0,26 C120,50 240,2 360,26 C480,50 600,2 720,26 C840,50 960,2 1080,26 C1200,50 1320,2 1440,26 L1440,52 L0,52 Z" fill="rgba(255,255,255,0.2)"/></svg>
+          <svg viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0,26 C120,50 240,2 360,26 C480,50 600,2 720,26 C840,50 960,2 1080,26 C1200,50 1320,2 1440,26 L1440,52 L0,52 Z" fill="rgba(255,255,255,0.2)"/></svg>
+        </div>
+        <div class="wave-track wave-2">
+          <svg viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0,19 C180,46 360,2 540,23 C720,44 900,4 1080,27 C1260,48 1380,8 1440,23 L1440,52 L0,52 Z" fill="rgba(255,255,255,0.12)"/></svg>
+          <svg viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0,19 C180,46 360,2 540,23 C720,44 900,4 1080,27 C1260,48 1380,8 1440,23 L1440,52 L0,52 Z" fill="rgba(255,255,255,0.12)"/></svg>
+        </div>
+        <div class="wave-track wave-3">
+          <svg viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0,33 C90,13 270,48 360,23 C450,2 630,46 720,23 C810,2 990,46 1080,21 C1170,0 1350,42 1440,19 L1440,52 L0,52 Z" fill="rgba(255,255,255,0.07)"/></svg>
+          <svg viewBox="0 0 1440 52" preserveAspectRatio="none"><path d="M0,33 C90,13 270,48 360,23 C450,2 630,46 720,23 C810,2 990,46 1080,21 C1170,0 1350,42 1440,19 L1440,52 L0,52 Z" fill="rgba(255,255,255,0.07)"/></svg>
+        </div>
+      </div>
+
+      <div class="seabed"></div>
+
+      <div class="airplane-wrapper">
+        <img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/brand-guidelines/logo-tags/svg/airplane.svg" alt="" />
+      </div>
+
+      <div class="turtle-wrapper" id="gameTurtle">
+        <div class="turtle-bob">
+          <img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/brand-guidelines/logo-tags/svg/turtle-2.svg" alt="" />
+        </div>
+      </div>
+
+      <div class="game-ui">
+        <span class="game-hint">Help Truffle pack for his holiday — avoid the seaweed!</span>
+        <div class="game-score-wrap">
+          <span class="game-score-icon">🐢</span>
+          <span class="game-score-label">Caught</span>
+          <span class="game-score-value" id="gameScore">0</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ PRODUCTS ══════════ -->
+  <section class="products-section">
+    <div class="section-header">
+      <h2>Let us help you find what you need</h2>
+      <p>Our most popular travel extras — all in one place.</p>
+    </div>
+    <div class="cards-grid">
+
+      <a href="https://www.holidayextras.com/car-parking.html" class="product-card">
+        <div class="card-icon-area"><img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/seo-images/airport-parking/parking-cross-sell-car-keys-2.jpeg" alt="Airport parking" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Airport Parking</h3>
+          <p>Compare and book secure parking at all major UK airports — often cheaper than you think.</p>
+          <span class="card-cta">Find parking <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.holidayextras.com/airport-hotels.html" class="product-card">
+        <div class="card-icon-area"><img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/pages/content/airport-hotels/manchester-airport-hotels-crowne-plaza.jpg?auto=compress&auto=format" alt="Airport hotels" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Airport Hotels</h3>
+          <p>Stay the night before your flight and wake up steps from the terminal. No more 3am alarms.</p>
+          <span class="card-cta">Find hotels <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.holidayextras.com/airport-lounges.html" class="product-card">
+        <div class="card-icon-area"><img src="https://holidayextras.imgix.net/images/holidayextras/airport-lounge-children.jpg?auto=compress&auto=format" alt="Airport lounges" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Airport Lounges</h3>
+          <p>Skip the terminal chaos. Relax with complimentary food, drinks, and Wi-Fi before your flight.</p>
+          <span class="card-cta">Find lounges <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.holidayextras.com/travel-insurance.html" class="product-card">
+        <div class="card-icon-area"><img src="https://hximagecloud.imgix.net/holidayextras.co.uk/seo-images/insurance/tile-images/using-phone-on-a-cruise-insurance-tile.jpg?auto=compress&auto=format" alt="Travel insurance" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Travel Insurance</h3>
+          <p>Cover for cancellations, medical emergencies, and lost luggage — so the unexpected never ruins your trip.</p>
+          <span class="card-cta">Get covered <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.holidayextras.com/airport-transfers.html" class="product-card">
+        <div class="card-icon-area"><img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/pages/airport-transfers/homepage/city-transfers.jpg" alt="Airport transfers" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>Airport Transfers</h3>
+          <p>Hassle-free door-to-airport pick-up and drop-off. Pre-booked, tracked, and on time.</p>
+          <span class="card-cta">Book a transfer <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></span>
+        </div>
+      </a>
+
+      <a href="https://www.holidayextras.com/uk-breaks.html" class="product-card">
+        <div class="card-icon-area"><img src="https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/warner/promos/homepage/diagon-alley-new-image.jpg" alt="UK Breaks" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>UK Breaks</h3>
+          <p>Magical short breaks including Warner Bros. Studio Tour — The Making of Harry Potter, and Paultons Park family breaks.</p>
+          <span class="card-cta">Explore UK breaks <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <h4>Holiday Extras</h4>
+        <ul>
+          <li><a href="https://www.holidayextras.com/airport-parking.html">Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/airport-hotels.html">Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/airport-lounges.html">Airport Lounges</a></li>
+          <li><a href="https://www.holidayextras.com/travel-insurance.html">Travel Insurance</a></li>
+          <li><a href="https://www.holidayextras.com/travel-insurance/medical-conditions.html">Insurance for pre existing medical conditions</a></li>
+          <li><a href="https://www.holidayextras.com/car-hire.html">Car Hire</a></li>
+          <li><a href="https://www.holidayextras.com/airport-transfers.html">Airport Transfers</a></li>
+          <li><a href="https://www.holidayextras.com/airports-by-rail.html">Airports by Rail</a></li>
+          <li><a href="https://www.holidayextras.com/travel-money-card.html">Travel Money</a></li>
+          <li><a href="https://www.holidayextras.com/airport-taxi.html">Airport Taxi</a></li>
+          <li><a href="https://www.holidayextras.com/fast-track.html">Fast Track</a></li>
+          <li><a href="https://www.holidayextras.com/uk-short-breaks.html">UK Breaks</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top airport parking locations</h4>
+        <ul>
+          <li><a href="https://www.holidayextras.com/gatwick-airport-parking.html">Gatwick Parking</a></li>
+          <li><a href="https://www.holidayextras.com/heathrow-airport-parking.html">Heathrow Parking</a></li>
+          <li><a href="https://www.holidayextras.com/stansted-airport-parking.html">Stansted Parking</a></li>
+          <li><a href="https://www.holidayextras.com/luton-airport-parking.html">Luton Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/manchester-airport-parking.html">Manchester Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/birmingham-airport-parking.html">Birmingham Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/cardiff-airport-parking.html">Cardiff Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/liverpool-airport-parking.html">Liverpool Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/glasgow-airport-parking.html">Glasgow Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/bristol-airport-parking.html">Bristol Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/edinburgh-airport-parking.html">Edinburgh Airport Parking</a></li>
+          <li><a href="https://www.holidayextras.com/newcastle-airport-parking.html">Newcastle Airport Parking</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top airport hotel locations</h4>
+        <ul>
+          <li><a href="https://www.holidayextras.com/gatwick-airport-hotels.html">Gatwick Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/heathrow-airport-hotels.html">Heathrow Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/stansted-airport-hotels.html">Stansted Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/luton-airport-hotels.html">Luton Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/manchester-airport-hotels.html">Manchester Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/birmingham-airport-hotels.html">Birmingham Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/cardiff-airport-hotels.html">Cardiff Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/liverpool-airport-hotels.html">Liverpool Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/glasgow-airport-hotels.html">Glasgow Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/bristol-airport-hotels.html">Bristol Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/edinburgh-airport-hotels.html">Edinburgh Airport Hotels</a></li>
+          <li><a href="https://www.holidayextras.com/newcastle-airport-hotels.html">Newcastle Airport Hotels</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Less hassle. More holiday.</h4>
+        <ul>
+          <li><a href="https://www.holidayextras.com/help-and-support.html">Help Team</a></li>
+          <li><a href="https://www.holidayextras.com/email-signup.html">Exclusive email offers</a></li>
+          <li><a href="https://www.holidayextras.com/cookies.html">Cookie Policy</a></li>
+          <li><a href="https://www.holidayextras.com/privacy.html">Privacy Policy</a></li>
+          <li><a href="https://www.holidayextras.com/about-us/about-us.html">About Us</a></li>
+          <li><a href="https://www.holidayextras.com/holiday-extras-mobile-app.html">Download our free app</a></li>
+          <li><a href="https://www.facebook.com/holidayextras/">Join us on Facebook</a></li>
+          <li><a href="https://www.instagram.com/holidayextras/">Holiday Extras Instagram</a></li>
+          <li><a href="https://www.youtube.com/@HolidayExtrasTravelGuides">Holiday Extras YouTube</a></li>
+          <li><a href="https://twitter.com/HolidayExtras">Follow us on Twitter</a></li>
+          <li><a href="https://www.reddit.com/r/HolidayExtras/">Holiday Extras Reddit</a></li>
+          <li><a href="https://www.holidayextras.com/about-us/company-information.html">Company Information</a></li>
+          <li><a href="https://www.holidayextras.com/hx-terms-and-conditions.html">Legal Stuff</a></li>
+          <li><a href="https://www.holidayextras.com/slavery-human-trafficking-statement.html">Modern Slavery Statement</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-legal">&copy; 2025 Holiday Extras Ltd. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/holidayextras/">Facebook</a>
+        <a href="https://www.instagram.com/holidayextras/">Instagram</a>
+        <a href="https://twitter.com/HolidayExtras">X / Twitter</a>
+        <a href="https://www.youtube.com/@HolidayExtrasTravelGuides">YouTube</a>
+        <a href="https://www.reddit.com/r/HolidayExtras/">Reddit</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════ GAME SCRIPT ══════════ -->
+  <script>
+  (function () {
+    const scene    = document.getElementById('gameScene');
+    const turtleEl = document.getElementById('gameTurtle');
+    const scoreEl  = document.getElementById('gameScore');
+
+    const CDN = 'https://dmy0b9oeprz0f.cloudfront.net/holidayextras.co.uk/brand-guidelines/logo-tags/svg/';
+    const LOGO_FILES = [
+      'flamingo.svg','cocktail.svg','crab.svg','palm-tree.svg',
+      'sunglasses.svg','ice-cream.svg','penguin.svg','flip-flops.svg',
+      'bucket-spade.svg','dolphin.svg','lolly.svg','parrot.svg',
+      'deck-chair.svg','pineapple.svg','seahorse.svg','fish.svg',
+    ];
+    LOGO_FILES.forEach(f => { const i = new Image(); i.src = CDN + f; });
+
+    // ── Constants ─────────────────────────────────────────────────────
+    const TURTLE_W   = 120;
+    const TURTLE_H   = 120;
+    const LOGO_SIZE  = 80;
+    const WEED_W     = 48;
+    const WEED_H     = 120;
+    const LOGO_SPEED = 95;
+    const WEED_SPEED = 70;
+    const SPAWN_LOGO = 1.5;
+    const SPAWN_WEED = 3.8;
+
+    const OCEAN_TOP_FRAC    = 0.30;
+    const OCEAN_BOTTOM_FRAC = 0.97;
+    // On mobile, turtle sits at this fraction of scene height (fixed Y)
+    const MOBILE_TURTLE_Y_FRAC = 0.58;
+
+    // ── State ─────────────────────────────────────────────────────────
+    let score = 0, logoIndex = 0;
+    let logos = [], weeds = [];
+    let logoTimer = 0, weedTimer = SPAWN_WEED * 0.6;
+    let lastTime = null;
+    // Desktop: turtle tracks Y; mobile: turtle tracks X
+    let turtleTargetY = 0, turtleCurrentY = 0;
+    let turtleTargetX = 0, turtleCurrentX = 0;
+    let isMobile = window.innerWidth <= 768;
+
+    function oceanBounds() {
+      const h = scene.clientHeight;
+      return { top: h * OCEAN_TOP_FRAC, bottom: h * OCEAN_BOTTOM_FRAC };
+    }
+
+    // ── Input ─────────────────────────────────────────────────────────
+    function updateTurtleTarget(clientX, clientY) {
+      const rect  = scene.getBoundingClientRect();
+      const ocean = oceanBounds();
+      if (isMobile) {
+        const tx = clientX - rect.left - TURTLE_W / 2;
+        turtleTargetX = Math.max(0, Math.min(scene.clientWidth - TURTLE_W, tx));
+      } else {
+        const mouseY = clientY - rect.top;
+        turtleTargetY = Math.max(ocean.top, Math.min(ocean.bottom - TURTLE_H, mouseY - TURTLE_H / 2));
+      }
+    }
+
+    scene.addEventListener('mousemove', e => updateTurtleTarget(e.clientX, e.clientY));
+    scene.addEventListener('touchmove', e => {
+      e.preventDefault();
+      updateTurtleTarget(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
+    scene.addEventListener('mouseenter', () => scene.classList.add('engaged'));
+    scene.addEventListener('mouseleave', () => scene.classList.remove('engaged'));
+
+    function initTurtle() {
+      const ocean = oceanBounds();
+      if (isMobile) {
+        turtleCurrentX = turtleTargetX = scene.clientWidth / 2 - TURTLE_W / 2;
+        const fixedY = scene.clientHeight * MOBILE_TURTLE_Y_FRAC - TURTLE_H / 2;
+        turtleEl.style.left = turtleCurrentX + 'px';
+        turtleEl.style.top  = fixedY + 'px';
+      } else {
+        turtleCurrentY = turtleTargetY = (ocean.top + ocean.bottom) / 2 - TURTLE_H / 2;
+        turtleEl.style.top = turtleCurrentY + 'px';
+      }
+    }
+
+    // ── Spawn logo ────────────────────────────────────────────────────
+    function spawnLogo() {
+      const ocean = oceanBounds();
+      const el = document.createElement('div');
+      el.style.cssText = 'position:absolute;width:' + LOGO_SIZE + 'px;height:' + LOGO_SIZE + 'px;pointer-events:none;z-index:3;will-change:transform;';
+      const img = document.createElement('img');
+      img.src = CDN + LOGO_FILES[logoIndex++ % LOGO_FILES.length];
+      img.style.cssText = 'width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3));display:block;';
+      el.appendChild(img);
+      scene.appendChild(el);
+
+      if (isMobile) {
+        const baseX = Math.random() * (scene.clientWidth - LOGO_SIZE);
+        logos.push({
+          el, baseX, x: baseX, y: -LOGO_SIZE - 10,
+          wobbleOffset: Math.random() * Math.PI * 2,
+          speed: LOGO_SPEED + Math.random() * 40,
+          age: 0, caught: false,
+          currentX: baseX, currentY: -LOGO_SIZE - 10, mobile: true,
+        });
+      } else {
+        const range = ocean.bottom - ocean.top - LOGO_SIZE;
+        logos.push({
+          el, x: -LOGO_SIZE - 10,
+          baseY: ocean.top + Math.random() * range,
+          wobbleOffset: Math.random() * Math.PI * 2,
+          speed: LOGO_SPEED + Math.random() * 40,
+          age: 0, caught: false,
+          currentX: 0, currentY: 0, mobile: false,
+        });
+      }
+    }
+
+    // ── Spawn seaweed ─────────────────────────────────────────────────
+    function makeWeedSVG() {
+      const strands = [
+        { ox: 12, col: '#2d8a4e' },
+        { ox: 24, col: '#1e6b39' },
+        { ox: 36, col: '#3aaa62' },
+      ];
+      let paths = '';
+      strands.forEach(s => {
+        const h  = 60 + Math.random() * 50;
+        const w1 = (Math.random() - 0.5) * 18;
+        const w2 = (Math.random() - 0.5) * 18;
+        paths += `<path d="M${s.ox},${WEED_H} C${s.ox+w1},${WEED_H-h*0.35} ${s.ox+w2},${WEED_H-h*0.65} ${s.ox},${WEED_H-h}" stroke="${s.col}" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>`;
+      });
+      return `<svg width="${WEED_W}" height="${WEED_H}" viewBox="0 0 ${WEED_W} ${WEED_H}" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+    }
+
+    function spawnWeed() {
+      const ocean = oceanBounds();
+      const el = document.createElement('div');
+      el.style.cssText = 'position:absolute;width:' + WEED_W + 'px;height:' + WEED_H + 'px;pointer-events:none;z-index:2;will-change:transform;';
+      el.innerHTML = makeWeedSVG();
+      scene.appendChild(el);
+
+      if (isMobile) {
+        const baseX = Math.random() * (scene.clientWidth - WEED_W);
+        weeds.push({
+          el, baseX, x: baseX, y: -WEED_H - 10,
+          wobbleOffset: Math.random() * Math.PI * 2,
+          speed: WEED_SPEED + Math.random() * 25,
+          age: 0, hit: false,
+          currentX: baseX, currentY: -WEED_H - 10, mobile: true,
+        });
+      } else {
+        const range = ocean.bottom - ocean.top - WEED_H;
+        weeds.push({
+          el, x: -WEED_W - 10,
+          baseY: ocean.top + Math.random() * range,
+          wobbleOffset: Math.random() * Math.PI * 2,
+          speed: WEED_SPEED + Math.random() * 25,
+          age: 0, hit: false,
+          currentX: 0, currentY: 0, mobile: false,
+        });
+      }
+    }
+
+    // ── Sparkle burst ─────────────────────────────────────────────────
+    function burst(cx, cy, colours) {
+      for (let i = 0; i < 10; i++) {
+        const dot   = document.createElement('div');
+        const angle = (i / 10) * Math.PI * 2;
+        const dist  = 30 + Math.random() * 30;
+        const size  = 6 + Math.random() * 6;
+        dot.style.cssText = 'position:absolute;border-radius:50%;pointer-events:none;z-index:10;width:' + size + 'px;height:' + size + 'px;background:' + colours[i % colours.length] + ';left:' + cx + 'px;top:' + cy + 'px;transform:translate(-50%,-50%);transition:transform 0.5s ease-out,opacity 0.5s ease-out;';
+        scene.appendChild(dot);
+        requestAnimationFrame(() => {
+          dot.style.transform = 'translate(calc(-50% + ' + (Math.cos(angle)*dist) + 'px),calc(-50% + ' + (Math.sin(angle)*dist) + 'px)) scale(0)';
+          dot.style.opacity = '0';
+        });
+        setTimeout(() => dot.remove(), 560);
+      }
+    }
+
+    // ── Score flash ───────────────────────────────────────────────────
+    function flashScore(colour) {
+      scoreEl.style.transition = 'color 0s';
+      scoreEl.style.color = colour;
+      setTimeout(() => {
+        scoreEl.style.transition = 'color 0.5s';
+        scoreEl.style.color = '#fdd506';
+      }, 200);
+    }
+
+    // ── Seaweed hit ───────────────────────────────────────────────────
+    function weedHit(weed) {
+      weed.hit = true;
+      score = 0;
+      scoreEl.textContent = '0';
+      flashScore('#ff5f68');
+      burst(weed.currentX + WEED_W/2, weed.currentY + WEED_H/2, ['#ff5f68','#ffffff','#ff5f68','#ffaa00']);
+      let shakes = 0;
+      const shakeInterval = setInterval(() => {
+        turtleEl.style.filter = 'drop-shadow(0 0 8px rgba(255,95,104,0.9))';
+        setTimeout(() => turtleEl.style.filter = '', 80);
+        if (++shakes >= 4) { clearInterval(shakeInterval); turtleEl.style.filter = ''; }
+      }, 100);
+      weed.el.style.transition = 'opacity 0.4s';
+      weed.el.style.opacity = '0';
+      setTimeout(() => weed.el.remove(), 420);
+    }
+
+    // ── Catch logo ────────────────────────────────────────────────────
+    function catchLogo(logo) {
+      logo.caught = true;
+      score++;
+      scoreEl.textContent = score;
+      flashScore('#ffffff');
+      const cx = logo.currentX + LOGO_SIZE / 2;
+      const cy = logo.currentY + LOGO_SIZE / 2;
+      logo.el.style.transition = 'transform 0.3s ease-out,opacity 0.25s ease-out';
+      logo.el.style.transform  = 'translate(' + cx + 'px,' + cy + 'px) scale(1.6) rotate(20deg)';
+      logo.el.style.opacity    = '0';
+      setTimeout(() => logo.el.remove(), 320);
+      burst(cx, cy, ['#fdd506','#ffffff','#fdd506','#ff5f68','#ffffff']);
+    }
+
+    // ── Game loop ─────────────────────────────────────────────────────
+    function tick(ts) {
+      if (!lastTime) lastTime = ts;
+      const dt = Math.min((ts - lastTime) / 1000, 0.05);
+      lastTime = ts;
+
+      // ── Turtle position & collision centre
+      let tcx, tcy;
+      if (isMobile) {
+        turtleCurrentX += (turtleTargetX - turtleCurrentX) * 0.14;
+        turtleEl.style.left = turtleCurrentX + 'px';
+        const fixedY = scene.clientHeight * MOBILE_TURTLE_Y_FRAC - TURTLE_H / 2;
+        tcx = turtleCurrentX + TURTLE_W / 2;
+        tcy = fixedY + TURTLE_H / 2;
+      } else {
+        turtleCurrentY += (turtleTargetY - turtleCurrentY) * 0.14;
+        turtleEl.style.top = turtleCurrentY + 'px';
+        tcx = scene.clientWidth * 0.42;
+        tcy = turtleCurrentY + TURTLE_H / 2;
+      }
+
+      // ── Spawn
+      logoTimer += dt;
+      if (logoTimer >= SPAWN_LOGO) { logoTimer -= SPAWN_LOGO; spawnLogo(); }
+      weedTimer += dt;
+      if (weedTimer >= SPAWN_WEED) { weedTimer -= SPAWN_WEED; spawnWeed(); }
+
+      const sceneW = scene.clientWidth;
+      const sceneH = scene.clientHeight;
+
+      // ── Move logos
+      logos = logos.filter(logo => {
+        if (logo.caught) return false;
+        logo.age += dt;
+        if (logo.mobile) {
+          logo.y       += logo.speed * dt;
+          logo.currentX = logo.baseX + Math.sin(logo.wobbleOffset + logo.age * 2.2) * 14;
+          logo.currentY = logo.y;
+        } else {
+          logo.x       += logo.speed * dt;
+          logo.currentX = logo.x;
+          logo.currentY = logo.baseY + Math.sin(logo.wobbleOffset + logo.age * 2.2) * 14;
+        }
+        logo.el.style.transform = 'translate(' + logo.currentX + 'px,' + logo.currentY + 'px)';
+        const dx = (logo.currentX + LOGO_SIZE/2) - tcx;
+        const dy = (logo.currentY + LOGO_SIZE/2) - tcy;
+        if (Math.sqrt(dx*dx + dy*dy) < 62) { catchLogo(logo); return false; }
+        if (logo.mobile ? logo.y > sceneH + 20 : logo.x > sceneW + 20) { logo.el.remove(); return false; }
+        return true;
+      });
+
+      // ── Move weeds
+      weeds = weeds.filter(weed => {
+        if (weed.hit) return false;
+        weed.age += dt;
+        if (weed.mobile) {
+          weed.y       += weed.speed * dt;
+          weed.currentX = weed.baseX + Math.sin(weed.wobbleOffset + weed.age * 1.4) * 10;
+          weed.currentY = weed.y;
+        } else {
+          weed.x       += weed.speed * dt;
+          weed.currentX = weed.x;
+          weed.currentY = weed.baseY + Math.sin(weed.wobbleOffset + weed.age * 1.4) * 10;
+        }
+        weed.el.style.transform = 'translate(' + weed.currentX + 'px,' + weed.currentY + 'px)';
+        const dx = (weed.currentX + WEED_W/2) - tcx;
+        const dy = (weed.currentY + WEED_H/2) - tcy;
+        if (Math.sqrt(dx*dx + dy*dy) < 55) { weedHit(weed); return false; }
+        if (weed.mobile ? weed.y > sceneH + 20 : weed.x > sceneW + 20) { weed.el.remove(); return false; }
+        return true;
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    // ── Boot ──────────────────────────────────────────────────────────
+    window.addEventListener('resize', () => {
+      const wasMobile = isMobile;
+      isMobile = window.innerWidth <= 768;
+      if (wasMobile !== isMobile) {
+        // Orientation switched — clear objects and reinitialise
+        logos.forEach(l => l.el.remove());
+        weeds.forEach(w => w.el.remove());
+        logos = []; weeds = [];
+        logoTimer = 0; weedTimer = 0;
+        initTurtle();
+      }
+    });
+    initTurtle();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+
+</body>
+</html>
